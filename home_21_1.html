@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+   <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Интернет-магазин</title>
+    <!-- Bootstrap CSS -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+    <!-- Bootstrap Icons -->
+    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"> -->
+    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"> -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Вертикальное меню слева */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100vh;
+            background-color: #212529;
+            color: white;
+            padding: 0;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            text-align: center;
+            background-color: #000000;
+            border-bottom: 1px solid #343a40;
+        }
+
+        .sidebar-header h4 {
+            margin: 0;
+            color: white;
+        }
+
+        .sidebar-nav {
+            padding: 20px 0;
+        }
+
+        .sidebar-nav .nav-item {
+            width: 100%;
+        }
+
+        .sidebar-nav .nav-link {
+            color: #adb5bd;
+            padding: 12px 20px;
+            border-left: 3px solid transparent;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: block;
+            cursor: pointer;
+        }
+
+        .sidebar-nav .nav-link:hover {
+            color: white;
+            background-color: #343a40;
+            border-left: 3px solid #0d6efd;
+        }
+
+        .sidebar-nav .nav-link.active {
+            color: white;
+            background-color: #343a40;
+            border-left: 3px solid #0d6efd;
+        }
+
+        .sidebar-nav .nav-link i {
+            width: 20px;
+            margin-right: 10px;
+            text-align: center;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            border-top: 1px solid #343a40;
+            background-color: #212529;
+        }
+
+        .user-dropdown .dropdown-toggle {
+            width: 100%;
+            text-align: left;
+            padding: 15px 20px;
+            color: #adb5bd;
+            background: none;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .user-dropdown .dropdown-toggle:hover {
+            color: white;
+            background-color: #343a40;
+        }
+
+        .user-dropdown .dropdown-toggle .bi-chevron-up {
+            opacity: 0.5;
+        }
+
+        .user-dropdown .dropdown-menu {
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            background-color: #343a40;
+            border: none;
+            border-radius: 0;
+            width: 100%;
+            display: none;
+        }
+
+        .user-dropdown .dropdown-menu.show {
+            display: block;
+        }
+
+        .user-dropdown .dropdown-item {
+            color: #adb5bd;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        .user-dropdown .dropdown-item:hover {
+            color: white;
+            background-color: #495057;
+        }
+
+        /* Основной контент */
+        .main-content {
+            margin-left: 250px;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .content-section {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .hero-section {
+            background-color: #e9ecef;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+
+        .product-card {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            height: 100%;
+            transition: transform 0.3s, box-shadow 0.3s;
+            background-color: white;
+            margin-bottom: 20px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .product-card h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #0d6efd;
+            margin: 15px 0;
+        }
+
+        .features {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .features li {
+            padding: 5px 0;
+            border-bottom: 1px solid #f1f1f1;
+            color: #666;
+        }
+
+        .features li:last-child {
+            border-bottom: none;
+        }
+
+        .btn-buy {
+            background-color: #0d6efd;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            font-weight: bold;
+            width: 100%;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-buy:hover {
+            background-color: #0b5ed7;
+        }
+
+        .category-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .category-list li {
+            padding: 15px;
+            border: 1px solid #dee2e6;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-list li:hover {
+            background-color: #f8f9fa;
+            border-color: #0d6efd;
+        }
+
+        .orders-table {
+            width: 100%;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .orders-table th {
+            background-color: #f8f9fa;
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .orders-table td {
+            padding: 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .orders-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .order-status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-delivered {
+            background-color: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-processing {
+            background-color: #cff4fc;
+            color: #055160;
+        }
+
+        .contact-info {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .contact-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #0d6efd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            font-size: 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Вертикальное меню -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h4><i class="bi bi-list"></i> Меню</h4>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-item">
+                <a class="nav-link active" data-content="main">
+                    <i class="bi bi-house-door"></i> Главная
+                </a>
+            </div>
+            <div class="nav-item">
+                <a class="nav-link" data-content="category">
+                    <i class="bi bi-grid"></i> Категории
+                </a>
+            </div>
+            <div class="nav-item">
+                <a class="nav-link" data-content="orders">
+                    <i class="bi bi-bag"></i> Заказы
+                </a>
+            </div>
+            <div class="nav-item">
+                <a class="nav-link" data-content="contacts">
+                    <i class="bi bi-telephone"></i> Контакты
+                </a>
+            </div>
+        </nav>
+
+        <!-- Выпадающее меню пользователя -->
+        <div class="user-dropdown">
+            <div class="dropdown">
+                <button class="dropdown-toggle" type="button">
+                    <span>
+                        <i class="bi bi-person-circle"></i> Пользователь
+                    </span>
+                    <i class="bi bi-chevron-up"></i>
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" data-action="profile"><i class="bi bi-person"></i> Профиль</a></li>
+                    <li><a class="dropdown-item" data-action="logout"><i class="bi bi-box-arrow-right"></i> Выход</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="main-content">
+        <!-- Главная страница -->
+        <div class="content-section active" id="main-content">
+            <div class="hero-section">
+                <h1>Главная</h1>
+                <p class="lead">Вы находитесь на сайте, предназначенном для продажи товаров.</p>
+            </div>
+
+            <h2 class="mb-4">Популярные товары</h2>
+            <div class="row">
+                <!-- Товар 1 -->
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <h3>Товар 1</h3>
+                        <div class="price">$ 100</div>
+                        <ul class="features">
+                            <li>10 users included</li>
+                            <li>2 GB of storage</li>
+                            <li>Email support</li>
+                            <li>Help center access</li>
+                        </ul>
+                        <button class="btn-buy">Купить</button>
+                    </div>
+                </div>
+
+                <!-- Товар 2 -->
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <h3>Товар 2</h3>
+                        <div class="price">$ 100</div>
+                        <ul class="features">
+                            <li>10 users included</li>
+                            <li>2 GB of storage</li>
+                            <li>Email support</li>
+                            <li>Help center access</li>
+                        </ul>
+                        <button class="btn-buy">Купить</button>
+                    </div>
+                </div>
+
+                <!-- Товар 3 -->
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <h3>Товар 3</h3>
+                        <div class="price">$ 100</div>
+                        <ul class="features">
+                            <li>10 users included</li>
+                            <li>2 GB of storage</li>
+                            <li>Email support</li>
+                            <li>Help center access</li>
+                        </ul>
+                        <button class="btn-buy">Купить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Категории -->
+        <div class="content-section" id="category-content">
+            <div class="hero-section">
+                <h1>Категории</h1>
+                <p class="lead">Выберите интересующую вас категорию товаров</p>
+            </div>
+
+            <div class="row">
+                <div class="col-md-8">
+                    <ul class="category-list">
+                        <li data-category="electronics">
+                            <h4><i class="bi bi-laptop"></i> Электроника</h4>
+                            <p>Смартфоны, ноутбуки, планшеты, аксессуары</p>
+                        </li>
+                        <li data-category="clothing">
+                            <h4><i class="bi bi-tshirt"></i> Одежда</h4>
+                            <p>Мужская, женская и детская одежда, обувь</p>
+                        </li>
+                        <li data-category="home">
+                            <h4><i class="bi bi-house-door"></i> Для дома</h4>
+                            <p>Мебель, техника для дома, предметы интерьера</p>
+                        </li>
+                        <li data-category="books">
+                            <h4><i class="bi bi-book"></i> Книги</h4>
+                            <p>Художественная литература, учебники, бизнес-литература</p>
+                        </li>
+                        <li data-category="sports">
+                            <h4><i class="bi bi-bicycle"></i> Спорт</h4>
+                            <p>Спортивный инвентарь, одежда, питание</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <h4>Рекомендуемый товар</h4>
+                        <div class="price">$ 89.99</div>
+                        <p>Специальное предложение этой недели</p>
+                        <button class="btn-buy">Купить сейчас</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Заказы -->
+        <div class="content-section" id="orders-content">
+            <div class="hero-section">
+                <h1>Заказы</h1>
+                <p class="lead">История ваших заказов</p>
+            </div>
+
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>Номер заказа</th>
+                        <th>Дата</th>
+                        <th>Товары</th>
+                        <th>Сумма</th>
+                        <th>Статус</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#ORD-001</td>
+                        <td>15.10.2023</td>
+                        <td>Товар 1, Товар 2</td>
+                        <td>$ 200</td>
+                        <td><span class="order-status status-delivered">Доставлен</span></td>
+                    </tr>
+                    <tr>
+                        <td>#ORD-002</td>
+                        <td>10.10.2023</td>
+                        <td>Товар 3</td>
+                        <td>$ 100</td>
+                        <td><span class="order-status status-delivered">Доставлен</span></td>
+                    </tr>
+                    <tr>
+                        <td>#ORD-003</td>
+                        <td>05.10.2023</td>
+                        <td>Товар 1, Товар 4</td>
+                        <td>$ 180</td>
+                        <td><span class="order-status status-processing">В обработке</span></td>
+                    </tr>
+                    <tr>
+                        <td>#ORD-004</td>
+                        <td>01.10.2023</td>
+                        <td>Товар 2</td>
+                        <td>$ 100</td>
+                        <td><span class="order-status status-pending">Ожидает отправки</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Контакты -->
+        <div class="content-section" id="contacts-content">
+            <div class="hero-section">
+                <h1>Контакты</h1>
+                <p class="lead">Свяжитесь с нами любым удобным способом</p>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="bi bi-telephone"></i>
+                            </div>
+                            <div>
+                                <h4>Телефон</h4>
+                                <p>+7 (999) 123-45-67</p>
+                                <p>Пн-Пт: 9:00 - 18:00</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="bi bi-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>info@shop.ru</p>
+                                <p>support@shop.ru</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Адрес</h4>
+                                <p>г. Москва, ул. Примерная, д. 123</p>
+                                <p>БЦ "Деловой", офис 456</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="product-card">
+                        <h4>Обратная связь</h4>
+                        <p>Оставьте свои контактные данные и мы свяжемся с вами в течение часа</p>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Ваше имя">
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" placeholder="Email">
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" rows="3" placeholder="Сообщение"></textarea>
+                        </div>
+                        <button class="btn-buy">Отправить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Управление контентом при клике на пункты меню
+        const menuLinks = document.querySelectorAll('.sidebar-nav .nav-link');
+        const contentSections = document.querySelectorAll('.content-section');
+
+        menuLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                // Убираем активный класс у всех пунктов меню
+                menuLinks.forEach(item => {
+                    item.classList.remove('active');
+                });
+
+                // Добавляем активный класс текущему пункту
+                this.classList.add('active');
+
+                // Получаем ID контента для отображения
+                const contentId = this.getAttribute('data-content');
+
+                // Скрываем все секции контента
+                contentSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+
+                // Показываем нужную секцию
+                document.getElementById(`${contentId}-content`).classList.add('active');
+            });
+        });
+
+        // Управление меню пользователя
+        const userDropdownToggle = document.querySelector('.user-dropdown .dropdown-toggle');
+        const userDropdownMenu = document.querySelector('.user-dropdown .dropdown-menu');
+        const userDropdownItems = document.querySelectorAll('.user-dropdown .dropdown-item');
+
+        userDropdownToggle.addEventListener('click', function() {
+            userDropdownMenu.classList.toggle('show');
+        });
+
+        // Обработка кликов на пункты меню пользователя
+        userDropdownItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const action = this.getAttribute('data-action');
+
+                if (action === 'profile') {
+                    alert('Переход в профиль пользователя');
+                } else if (action === 'logout') {
+                    if (confirm('Вы уверены, что хотите выйти?')) {
+                        alert('Вы вышли из системы');
+                    }
+                }
+
+                userDropdownMenu.classList.remove('show');
+            });
+        });
+
+        // Закрытие меню пользователя при клике вне его
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.user-dropdown')) {
+                userDropdownMenu.classList.remove('show');
+            }
+        });
+
+        // Обработка кнопок "Купить"
+        document.querySelectorAll('.btn-buy').forEach(button => {
+            button.addEventListener('click', function() {
+                const productCard = this.closest('.product-card');
+                const productName = productCard.querySelector('h3, h4').textContent;
+                const productPrice = productCard.querySelector('.price') ? productCard.querySelector('.price').textContent : '$ 100';
+
+                if (confirm(`Вы хотите купить "${productName}" за ${productPrice}?`)) {
+                    alert(`Товар "${productName}" добавлен в корзину!`);
+                }
+            });
+        });
+
+        // Обработка кликов на категории
+        document.querySelectorAll('.category-list li').forEach(item => {
+            item.addEventListener('click', function() {
+                const category = this.getAttribute('data-category');
+                const categoryName = this.querySelector('h4').textContent;
+
+                alert(`Вы выбрали категорию: ${categoryName}`);
+            });
+        });
+    </script>
+</body>
+</html>
